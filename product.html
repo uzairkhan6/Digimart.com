@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiMart | Product Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Product Page Specific Styles */
+        .product-page {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .product-gallery {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+        }
+
+        .main-image {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            background-color: var(--card-bg);
+            margin-bottom: 1rem;
+        }
+
+        .thumbnail-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.5rem;
+        }
+
+        .thumbnail {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 6px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            background-color: var(--card-bg);
+            object-fit: cover;
+        }
+
+        .thumbnail.active {
+            border-color: var(--accent);
+        }
+
+        .product-details {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-details h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price-large {
+            margin: 1rem 0;
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+        }
+
+        .price-new {
+            font-size: 2rem;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .price-old {
+            font-size: 1.2rem;
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        .product-features {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .btn-sticky {
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .btn-sticky:hover {
+            background-color: #E64A19;
+            transform: translateY(-2px);
+        }
+
+        .product-trust {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+
+        .ptrust-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.5rem;
+        }
+
+        .ptrust-icon {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .ptrust-text {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        @media (max-width: 767px) {
+            .mobile-sticky-btn {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                margin: 0;
+                border-radius: 0;
+                padding: 1.2rem;
+                z-index: 100;
+                box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            body {
+                padding-bottom: 4rem;
+                /* space for sticky btn */
+            }
+        }
+
+        @media (min-width: 768px) {
+            .product-page {
+                grid-template-columns: 1fr 1fr;
+                gap: 4rem;
+                align-items: start;
+            }
+
+            .product-details h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER (Same as index.html) -->
+    <header class="header">
+        <div class="header-container">
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="logo-container">
+                <i class="fas fa-bolt logo-icon"></i> DigiMart
+            </a>
+            <div class="search-bar-container">
+                <input type="text" class="search-bar" placeholder="Search for AirPods, cables, chargers...">
+            </div>
+            <div class="header-actions">
+                <a href="#" class="action-icon" aria-label="Account">
+                    <i class="far fa-user"></i>
+                </a>
+                <a href="checkout.html" class="action-icon" aria-label="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+        <div class="mobile-search">
+            <input type="text" placeholder="Search products...">
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="return.html">Return Policy</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PRODUCT DETAILS -->
+    <main class="product-page">
+        <!-- Left: Image Gallery -->
+        <div class="product-gallery">
+            <img src="assets/airpods.png" alt="DigiMart Pro Wireless Earbuds" class="main-image"
+                onerror="this.src='https://placehold.co/600x600?text=Product+Image'">
+            <div class="thumbnail-grid">
+                <img src="assets/airpods.png" alt="thumb1" class="thumbnail active"
+                    onerror="this.src='https://placehold.co/150x150?text=1'">
+                <img src="https://placehold.co/150x150/F9F9F9/001F5B?text=Side" alt="thumb2" class="thumbnail">
+                <img src="https://placehold.co/150x150/F9F9F9/001F5B?text=Case" alt="thumb3" class="thumbnail">
+                <img src="https://placehold.co/150x150/F9F9F9/001F5B?text=Box" alt="thumb4" class="thumbnail">
+            </div>
+        </div>
+
+        <!-- Right: Info -->
+        <div class="product-details">
+            <h1>DigiMart Pro Wireless Earbuds</h1>
+            <div class="product-rating" style="color: #FFC107; font-size: 1.1rem; margin-bottom: 0.5rem">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                    class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> <span
+                    style="color: var(--text-muted); font-size: 0.9rem;">(124 Reviews)</span>
+            </div>
+
+            <div class="product-price-large">
+                <span class="price-old">~~Rs. 2500~~</span>
+                <span class="price-new">Rs. 1499</span>
+            </div>
+
+            <ul class="product-features">
+                <li>7 Days Battery</li>
+                <li>Fast Charging</li>
+                <li>Original Quality</li>
+                <li>Active Noise Cancellation Supported</li>
+                <li>Seamless Auto-Pairing</li>
+            </ul>
+
+            <button class="btn-sticky mobile-sticky-btn" onclick="location.href='checkout.html'">Add to Cart</button>
+
+            <div class="product-trust">
+                <div class="ptrust-item">
+                    <i class="fas fa-truck ptrust-icon"></i>
+                    <span class="ptrust-text">Free Delivery</span>
+                </div>
+                <div class="ptrust-item">
+                    <i class="fas fa-shield-alt ptrust-icon"></i>
+                    <span class="ptrust-text">7 Days Warranty</span>
+                </div>
+                <div class="ptrust-item">
+                    <i class="fas fa-money-bill-wave ptrust-icon"></i>
+                    <span class="ptrust-text">Cash on Delivery Available</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Get In Touch</h3>
+                <p>Address: 123 Tech Avenue, Commercial Zone</p>
+                <p>Email: support@digimart.com</p>
+                <a href="https://wa.me/923138578056" target="_blank">
+                    <i class="fab fa-whatsapp"></i> 9:00 AM to 9:00 PM (+92 313 8578056)
+                </a>
+            </div>
+            <div class="footer-col">
+                <h3>Useful Links</h3>
+                <a href="#">Search</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Track Order</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter Signup</h3>
+                <p>Subscribe to our newsletter and get 10% off your first purchase</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!')">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 DigiMart. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Icon -->
+    <a href="https://wa.me/923138578056" target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

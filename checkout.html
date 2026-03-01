@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiMart | Checkout</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .checkout-page {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .checkout-form,
+        .order-summary {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+        }
+
+        .checkout-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(0, 31, 91, 0.1);
+        }
+
+        .payment-methods {
+            margin-top: 2rem;
+        }
+
+        .radio-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .radio-group:hover,
+        .radio-group:has(input:checked) {
+            border-color: var(--primary);
+            background-color: #F8FAFC;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            color: var(--text-muted);
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 2px solid var(--border-color);
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text-main);
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 2rem;
+            animation: pulse 2s infinite;
+        }
+
+        .btn-checkout:hover {
+            background-color: #E64A19;
+        }
+
+        @media (min-width: 768px) {
+            .checkout-page {
+                grid-template-columns: 2fr 1fr;
+                gap: 2rem;
+                align-items: start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER (Same as index.html) -->
+    <header class="header">
+        <div class="header-container">
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="logo-container">
+                <i class="fas fa-bolt logo-icon"></i> DigiMart
+            </a>
+            <div class="search-bar-container">
+                <input type="text" class="search-bar" placeholder="Search for AirPods, cables, chargers...">
+            </div>
+            <div class="header-actions">
+                <a href="#" class="action-icon" aria-label="Account">
+                    <i class="far fa-user"></i>
+                </a>
+                <a href="checkout.html" class="action-icon" aria-label="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">1</span>
+                </a>
+            </div>
+        </div>
+        <div class="mobile-search">
+            <input type="text" placeholder="Search products...">
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="return.html">Return Policy</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="checkout-page">
+        <!-- Delivery Form -->
+        <div class="checkout-form">
+            <h2 class="checkout-title">1. Shipping details</h2>
+            <form id="checkoutForm"
+                onsubmit="event.preventDefault(); alert('Order Placed Successfully! We will contact you on WhatsApp.'); location.href='index.html'">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label for="whatsapp">WhatsApp Number *</label>
+                    <input type="tel" id="whatsapp" required placeholder="03XXXXXXXXX (Mandatory)">
+                </div>
+                <div class="form-group">
+                    <label for="address">Complete Shipping Address *</label>
+                    <textarea id="address" rows="3" required placeholder="House no, Street, Area"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <select id="city" required>
+                        <option value="">Select your city</option>
+                        <option value="karachi">Karachi</option>
+                        <option value="lahore">Lahore</option>
+                        <option value="islamabad">Islamabad</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="payment-methods">
+                    <h2 class="checkout-title">2. Payment Method</h2>
+                    <label class="radio-group">
+                        <input type="radio" name="payment" value="cod" checked>
+                        <span><i class="fas fa-money-bill-wave" style="color:var(--primary); margin:0 10px;"></i> Cash
+                            on Delivery (COD)</span>
+                    </label>
+                    <label class="radio-group">
+                        <input type="radio" name="payment" value="bank">
+                        <span><i class="fas fa-university" style="color:var(--primary); margin:0 10px;"></i> Bank
+                            Transfer</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn-checkout">Complete Order</button>
+            </form>
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <h2 class="checkout-title">Order Summary</h2>
+
+            <div
+                style="display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem;">
+                <img src="assets/airpods.png" alt="Product"
+                    style="width: 60px; height: 60px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border-color);"
+                    onerror="this.src='https://placehold.co/60x60'">
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem;">DigiMart Pro Wireless Earbuds</div>
+                    <div style="color: var(--text-muted); font-size: 0.8rem;">Qty: 1</div>
+                </div>
+                <div style="margin-left: auto; font-weight: 700;">Rs. 1499</div>
+            </div>
+
+            <div class="summary-item">
+                <span>Sub-total</span>
+                <span>Rs. 1499</span>
+            </div>
+            <div class="summary-item">
+                <span>Shipping Fee</span>
+                <span>Rs. 200</span>
+                <!-- Based on prompt: Free on orders above Rs. 1500/-, otherwise Rs. 200/- -->
+            </div>
+
+            <div class="summary-total">
+                <span>Total Amount</span>
+                <span style="color: var(--accent);">Rs. 1699</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-bottom">
+            &copy; 2026 DigiMart. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

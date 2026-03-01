@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiMart | Premium Mobile Accessories</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-container">
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="logo-container">
+                <i class="fas fa-bolt logo-icon"></i> DigiMart
+            </a>
+            <div class="search-bar-container">
+                <input type="text" class="search-bar" placeholder="Search for AirPods, cables, chargers...">
+            </div>
+            <div class="header-actions">
+                <a href="#" class="action-icon" aria-label="Account">
+                    <i class="far fa-user"></i>
+                </a>
+                <a href="#" class="action-icon" aria-label="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+        <!-- Mobile Search Dropdown row -->
+        <div class="mobile-search">
+            <input type="text" placeholder="Search products...">
+        </div>
+        <!-- Navigation Menu -->
+        <nav class="nav-menu" id="nav-menu">
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="return.html">Return Policy</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" style="background-image: url('assets/hero-bg.png');">
+        <div class="hero-content">
+            <h1>DIGIMART - Premium Mobile Accessories</h1>
+            <p style="margin-bottom: 2rem; font-size: 1.1rem;">Discover high-fidelity audio, ultra-fast chargers, and durable cables.</p>
+            <a href="#hot-selling" class="btn-primary">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- CATEGORIES SECTION -->
+    <section class="section">
+        <h2 class="section-title">Browse by Category</h2>
+        <div class="categories-grid">
+            <div class="category-item" onclick="location.href='product.html'">
+                <div class="category-icon-wrapper"><i class="fas fa-headphones-alt"></i></div>
+                <span class="category-name">Audio</span>
+            </div>
+            <div class="category-item" onclick="location.href='product.html'">
+                <div class="category-icon-wrapper"><i class="fas fa-plug"></i></div>
+                <span class="category-name">Chargers</span>
+            </div>
+            <div class="category-item" onclick="location.href='product.html'">
+                <div class="category-icon-wrapper"><i class="fas fa-bolt"></i></div>
+                <span class="category-name">Cables</span>
+            </div>
+            <div class="category-item" onclick="location.href='product.html'">
+                <div class="category-icon-wrapper"><i class="fas fa-battery-full"></i></div>
+                <span class="category-name">Power Banks</span>
+            </div>
+            <div class="category-item" onclick="location.href='product.html'">
+                <div class="category-icon-wrapper"><i class="fas fa-car"></i></div>
+                <span class="category-name">Car Chargers</span>
+            </div>
+            <div class="category-item" onclick="location.href='product.html'">
+                <div class="category-icon-wrapper"><i class="fas fa-mobile-alt"></i></div>
+                <span class="category-name">Cases</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOT SELLING PRODUCTS -->
+    <section class="section" id="hot-selling">
+        <h2 class="section-title">Hot Selling Products</h2>
+        <div class="product-grid">
+            <!-- Product Card 1 -->
+            <div class="product-card">
+                <a href="product.html" class="product-image-container">
+                    <span class="discount-tag">-25%</span>
+                    <img src="assets/airpods.png" alt="Premium Wireless Earbuds" onerror="this.src='https://placehold.co/400?text=Image'">
+                </a>
+                <div class="product-info">
+                    <a href="product.html" class="product-title">DigiMart Pro Wireless Earbuds - ANC Supported</a>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> (124)
+                    </div>
+                    <ul style="font-size: 0.8rem; color: var(--text-muted); padding-left: 1rem; list-style-type: disc; margin-bottom: 0.5rem">
+                        <li>7 Days Battery</li>
+                        <li>Original Quality</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="old-price">Rs. 5000</span>
+                        <span class="new-price">Rs. 3750</span>
+                    </div>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+            <!-- Product Card 2 -->
+            <div class="product-card">
+                <a href="product.html" class="product-image-container">
+                    <span class="discount-tag">-10%</span>
+                    <img src="https://placehold.co/400x400/F9F9F9/001F5B?text=Fast+Charger" alt="20W Fast Charger">
+                </a>
+                <div class="product-info">
+                    <a href="product.html" class="product-title">Ultra-Fast 20W PD Type-C Charger Adapter</a>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> (89)
+                    </div>
+                    <ul style="font-size: 0.8rem; color: var(--text-muted); padding-left: 1rem; list-style-type: disc; margin-bottom: 0.5rem">
+                        <li>Fast Charging</li>
+                        <li>6 Months Warranty</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="old-price">Rs. 2500</span>
+                        <span class="new-price">Rs. 2250</span>
+                    </div>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+            <!-- Product Card 3 -->
+            <div class="product-card">
+                <a href="product.html" class="product-image-container">
+                    <span class="discount-tag">-40%</span>
+                    <img src="https://placehold.co/400x400/F9F9F9/001F5B?text=Braided+Cable" alt="Braided Cable">
+                </a>
+                <div class="product-info">
+                    <a href="product.html" class="product-title">Tough Braided Type-C to Lightning Cable 1.5m</a>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i> (45)
+                    </div>
+                    <ul style="font-size: 0.8rem; color: var(--text-muted); padding-left: 1rem; list-style-type: disc; margin-bottom: 0.5rem">
+                        <li>Bend Tested</li>
+                        <li>Sync & Charge</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="old-price">Rs. 1500</span>
+                        <span class="new-price">Rs. 900</span>
+                    </div>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+            <!-- Product Card 4 -->
+            <div class="product-card">
+                <a href="product.html" class="product-image-container">
+                    <span class="discount-tag">-15%</span>
+                    <img src="https://placehold.co/400x400/F9F9F9/001F5B?text=Power+Bank" alt="Power Bank">
+                </a>
+                <div class="product-info">
+                    <a href="product.html" class="product-title">10,000mAh Slim Power Bank with Dual Output</a>
+                    <div class="product-rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> (210)
+                    </div>
+                    <ul style="font-size: 0.8rem; color: var(--text-muted); padding-left: 1rem; list-style-type: disc; margin-bottom: 0.5rem">
+                        <li>High Capacity</li>
+                        <li>Digital Display</li>
+                    </ul>
+                    <div class="product-price">
+                        <span class="old-price">Rs. 4000</span>
+                        <span class="new-price">Rs. 3400</span>
+                    </div>
+                    <button class="btn-add-cart">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+        <div class="view-more-container">
+            <button class="btn-secondary">View More</button>
+        </div>
+    </section>
+
+    <!-- TRUST BADGES -->
+    <section class="trust-badges">
+        <div class="badges-grid">
+            <div class="badge-item">
+                <i class="fas fa-truck badge-icon"></i>
+                <span class="badge-text">Free Delivery on orders above Rs. 1500/-</span>
+            </div>
+            <div class="badge-item">
+                <i class="fas fa-headset badge-icon"></i>
+                <span class="badge-text">9:00 AM to 9:00 PM (Available every day)</span>
+            </div>
+            <div class="badge-item">
+                <i class="fas fa-undo badge-icon"></i>
+                <span class="badge-text">7 Days Return Policy (Easy and Fast)</span>
+            </div>
+            <div class="badge-item">
+                <i class="fas fa-lock badge-icon"></i>
+                <span class="badge-text">100% Secure Payment (Safe & Encrypted)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Get In Touch</h3>
+                <p>Address: 123 Tech Avenue, Commercial Zone</p>
+                <p>Email: support@digimart.com</p>
+                <a href="https://wa.me/923138578056" target="_blank">
+                    <i class="fab fa-whatsapp"></i> 9:00 AM to 9:00 PM (+92 313 8578056)
+                </a>
+            </div>
+            <div class="footer-col">
+                <h3>Useful Links</h3>
+                <a href="#">Search</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Track Order</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter Signup</h3>
+                <p>Subscribe to our newsletter and get 10% off your first purchase</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!')">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 DigiMart. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Icon -->
+    <a href="https://wa.me/923138578056" target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiMart | Return Policy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .static-page {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 3rem;
+            background: white;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+            text-align: left;
+        }
+
+        .static-page h1 {
+            color: var(--primary);
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 800;
+            text-align: center;
+        }
+
+        .static-page h2 {
+            color: var(--text-main);
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .static-page p {
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .policy-list {
+            list-style: none;
+            padding: 0;
+            margin: 2rem 0;
+        }
+
+        .policy-list li {
+            margin-bottom: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .policy-list li strong {
+            color: var(--primary);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER (Same as index.html) -->
+    <header class="header">
+        <div class="header-container">
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <a href="index.html" class="logo-container">
+                <i class="fas fa-bolt logo-icon"></i> DigiMart
+            </a>
+            <div class="search-bar-container">
+                <input type="text" class="search-bar" placeholder="Search...">
+            </div>
+            <div class="header-actions">
+                <a href="#" class="action-icon" aria-label="Account">
+                    <i class="far fa-user"></i>
+                </a>
+                <a href="checkout.html" class="action-icon" aria-label="Cart">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </div>
+        </div>
+        <div class="mobile-search">
+            <input type="text" placeholder="Search products...">
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+            <ul class="nav-list">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="return.html" style="color:var(--accent);">Return Policy</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="static-page">
+        <h1>Return Policy</h1>
+        <h2>Your Satisfaction, Our Responsibility</h2>
+
+        <p>At Digi Mart, we stand behind the quality of our products. If you receive a faulty item or it doesn't meet
+            your expectations, you can avail of our 7-Day Return Policy:</p>
+
+        <ul class="policy-list">
+            <li>
+                <strong>Time Frame:</strong>
+                You can request a return or exchange within 7 days of receiving your order.
+            </li>
+            <li>
+                <strong>Condition:</strong>
+                The product must be in its original packaging and in the same condition as received.
+            </li>
+            <li>
+                <strong>Support:</strong>
+                For any queries or return requests, please contact our WhatsApp Support at <a
+                    href="https://wa.me/923138578056" style="color:var(--accent); font-weight:600;">+92 313 8578056</a>.
+                Our team is available from 9:00 AM to 9:00 PM to assist you.
+            </li>
+        </ul>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Get In Touch</h3>
+                <p>Address: 123 Tech Avenue, Commercial Zone</p>
+                <p>Email: support@digimart.com</p>
+                <a href="https://wa.me/923138578056" target="_blank">
+                    <i class="fab fa-whatsapp"></i> 9:00 AM to 9:00 PM (+92 313 8578056)
+                </a>
+            </div>
+            <div class="footer-col">
+                <h3>Useful Links</h3>
+                <a href="#">Search</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Track Order</a>
+                <a href="#">FAQ</a>
+            </div>
+            <div class="footer-col">
+                <h3>Newsletter Signup</h3>
+                <p>Subscribe to our newsletter and get 10% off your first purchase</p>
+                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!')">
+                    <input type="email" placeholder="Your email address" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 DigiMart. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- WhatsApp Floating Icon -->
+    <a href="https://wa.me/923138578056" target="_blank" class="floating-whatsapp" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
